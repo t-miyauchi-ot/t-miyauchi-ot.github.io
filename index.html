@@ -151,11 +151,18 @@ h3{font-family:var(--font-display);font-weight:700;font-size:18px;margin:0 0 8px
 .flow{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:0 0 20px;font:400 12px var(--font-mono);letter-spacing:.08em;color:var(--muted)}
 .flow span{color:var(--accent)}
 .steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.steps li{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:4px 32px;padding:36px 0;border-bottom:1px solid var(--line);position:relative}
+.steps li{display:grid;grid-template-columns:minmax(0,1fr);padding:40px 0;border-bottom:1px solid var(--line);position:relative}
+.steps li:has(.step-img){grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px clamp(28px,4vw,52px);align-items:center}
+.steps li:has(.step-img):nth-child(even){grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.steps li:has(.step-img):nth-child(even) .step-img{order:2}
 .steps li::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--accent);transition:width .8s var(--ease)}
 .steps li:hover::before{width:100%}
-.steps .num{grid-row:1 / span 4;display:flex;flex-direction:column;gap:4px;font-family:var(--font-mono);font-size:11.5px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}
-.steps .num b{font-family:var(--font-display);font-size:64px;font-weight:200;line-height:1;color:var(--accent);letter-spacing:-.04em}
+.step-img{margin:0;aspect-ratio:16/10;overflow:hidden;border-radius:2px;background:#04123c}
+.step-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.steps li:hover .step-img img{transform:scale(1.05)}
+.step-txt{min-width:0;display:flex;flex-direction:column;gap:8px}
+.steps .num{display:flex;align-items:baseline;gap:12px;font-family:var(--font-mono);font-size:11.5px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}
+.steps .num b{font-family:var(--font-display);font-size:56px;font-weight:200;line-height:1;color:var(--accent);letter-spacing:-.04em}
 .steps h3{font-size:19px}
 .steps p{margin:0;font-size:15px;color:var(--muted)}
 .tags{display:flex;flex-wrap:wrap;gap:6px 8px;padding-top:14px}
@@ -308,8 +315,8 @@ h1 em{text-shadow:none;filter:drop-shadow(0 0 10px rgba(3,10,40,.8))}
   .photo.lg{width:160px;height:160px}
   .primer > div{padding:24px 0 16px;border-bottom:1px solid var(--line)}
   .primer > div + div::before{display:none}
-  .steps li{grid-template-columns:1fr}
-  .steps .num{grid-row:auto;flex-direction:row;align-items:baseline;gap:12px}
+  .steps li:has(.step-img),.steps li:has(.step-img):nth-child(even){grid-template-columns:1fr}
+  .steps li:has(.step-img):nth-child(even) .step-img{order:0}
   .steps .num b{font-size:44px}
 }
 @media (max-width:560px){
@@ -413,25 +420,34 @@ h1 em{text-shadow:none;filter:drop-shadow(0 0 10px rgba(3,10,40,.8))}
     <p class="flow" aria-hidden="true"><span>01 見る / Observe</span>→<span>02 つなぐ / Connect</span>→<span>03 確かめる / Validate</span></p>
     <ol class="steps">
       <li>
-        <div class="num"><b>01</b><span class="ja">見る</span><span class="en">Observe</span></div>
-        <h3><span class="ja">注意障害を「行動」から評価する</span><span class="en">Assessing attention through behavior</span></h3>
-        <p class="ja">注意の働きは机上の検査で調べるのが一般的ですが、急性期の患者さんは体調や意識の状態から検査自体が難しいことも少なくありません。そこで、ふだんの様子を観察して評価する「行動観察評価」の使い方や意味を研究しています。</p>
-        <p class="en">Attention is usually measured with pen-and-paper tests, but many acute patients cannot complete them. I study observational rating scales that assess attention from how patients behave on the ward.</p>
-        <div class="tags"><span class="tag ja">行動観察評価</span><span class="tag en">Observational rating</span><span class="tag ja">注意障害</span><span class="tag en">Attention deficits</span></div>
+        <figure class="step-img" aria-hidden="true"><img src="research-observe.jpg" alt="" decoding="async" onerror="this.parentNode.remove()"></figure>
+        <div class="step-txt">
+          <div class="num"><b>01</b><span class="ja">見る</span><span class="en">Observe</span></div>
+          <h3><span class="ja">注意障害を「行動」から評価する</span><span class="en">Assessing attention through behavior</span></h3>
+          <p class="ja">注意の働きは机上の検査で調べるのが一般的ですが、急性期の患者さんは体調や意識の状態から検査自体が難しいことも少なくありません。そこで、ふだんの様子を観察して評価する「行動観察評価」の使い方や意味を研究しています。</p>
+          <p class="en">Attention is usually measured with pen-and-paper tests, but many acute patients cannot complete them. I study observational rating scales that assess attention from how patients behave on the ward.</p>
+          <div class="tags"><span class="tag ja">行動観察評価</span><span class="tag en">Observational rating</span><span class="tag ja">注意障害</span><span class="tag en">Attention deficits</span></div>
+        </div>
       </li>
       <li>
-        <div class="num"><b>02</b><span class="ja">つなぐ</span><span class="en">Connect</span></div>
-        <h3><span class="ja">脳の働きと日常生活動作（ADL）の関係</span><span class="en">Linking cognition and daily living</span></h3>
-        <p class="ja">注意の状態が、食事やトイレなどの日常生活動作の自立とどう関係するのかを、急性期脳卒中患者さんのデータから調べています。「どんな状態なら、どんな支援が必要か」を見通せるようにすることが目標です。</p>
-        <p class="en">Using data from patients with acute stroke, I examine how attention relates to independence in activities of daily living such as eating and toileting, so clinicians can anticipate what support each patient needs.</p>
-        <div class="tags"><span class="tag">ADL</span><span class="tag ja">急性期脳卒中</span><span class="tag en">Acute stroke</span></div>
+        <figure class="step-img" aria-hidden="true"><img src="research-connect.jpg" alt="" decoding="async" onerror="this.parentNode.remove()"></figure>
+        <div class="step-txt">
+          <div class="num"><b>02</b><span class="ja">つなぐ</span><span class="en">Connect</span></div>
+          <h3><span class="ja">脳の働きと日常生活動作（ADL）の関係</span><span class="en">Linking cognition and daily living</span></h3>
+          <p class="ja">注意の状態が、食事やトイレなどの日常生活動作の自立とどう関係するのかを、急性期脳卒中患者さんのデータから調べています。「どんな状態なら、どんな支援が必要か」を見通せるようにすることが目標です。</p>
+          <p class="en">Using data from patients with acute stroke, I examine how attention relates to independence in activities of daily living such as eating and toileting, so clinicians can anticipate what support each patient needs.</p>
+          <div class="tags"><span class="tag">ADL</span><span class="tag ja">急性期脳卒中</span><span class="tag en">Acute stroke</span></div>
+        </div>
       </li>
       <li>
-        <div class="num"><b>03</b><span class="ja">確かめる</span><span class="en">Validate</span></div>
-        <h3><span class="ja">評価ツールの精度を確かめる</span><span class="en">Testing assessment tools</span></h3>
-        <p class="ja">現場で使われる検査が測りたいものを正しく測れているかを検証しています。ラッシュ分析による注意検査の検討、前頭葉機能検査（FAB）の分析、日本語版 Oxford Cognitive Screen の信頼性・妥当性研究などに取り組んでいます。</p>
-        <p class="en">I check whether clinical tests really measure what they claim to, including Rasch analysis of attention tests, studies of the Frontal Assessment Battery (FAB), and validation of the Japanese Oxford Cognitive Screen.</p>
-        <div class="tags"><span class="tag ja">ラッシュ分析</span><span class="tag en">Rasch analysis</span><span class="tag">FAB</span><span class="tag">OCS</span></div>
+        <figure class="step-img" aria-hidden="true"><img src="research-validate.jpg" alt="" decoding="async" onerror="this.parentNode.remove()"></figure>
+        <div class="step-txt">
+          <div class="num"><b>03</b><span class="ja">確かめる</span><span class="en">Validate</span></div>
+          <h3><span class="ja">評価ツールの精度を確かめる</span><span class="en">Testing assessment tools</span></h3>
+          <p class="ja">現場で使われる検査が測りたいものを正しく測れているかを検証しています。ラッシュ分析による注意検査の検討、前頭葉機能検査（FAB）の分析、日本語版 Oxford Cognitive Screen の信頼性・妥当性研究などに取り組んでいます。</p>
+          <p class="en">I check whether clinical tests really measure what they claim to, including Rasch analysis of attention tests, studies of the Frontal Assessment Battery (FAB), and validation of the Japanese Oxford Cognitive Screen.</p>
+          <div class="tags"><span class="tag ja">ラッシュ分析</span><span class="tag en">Rasch analysis</span><span class="tag">FAB</span><span class="tag">OCS</span></div>
+        </div>
       </li>
     </ol>
     <div class="grant">
