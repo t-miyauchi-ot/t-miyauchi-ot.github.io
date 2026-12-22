@@ -8,191 +8,321 @@
 <meta name="description" content="作業療法士・宮内貴之（湘南医療大学）の研究紹介。脳卒中後の注意障害や高次脳機能障害、急性期リハビリテーションの作業療法について紹介します。 / Takayuki Miyauchi, OT, PhD — research on attention after stroke and acute-phase occupational therapy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Manrope:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500;700;900&family=Manrope:wght@200;300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script>document.documentElement.classList.add("js")</script>
 <style>
-/* Layout: a deep-navy hero where a living "attention network" is drawn inside a brain silhouette; below, a light reading column (research as three steps, year-indexed publications, a call-for-collaborators panel). */
+/* Layout: full-screen navy hero (brain image + live signal canvas), then a quiet, editorial reading page: huge thin English section titles, a small numbered index, a lead column beside the content, hairline rules instead of boxes, and gentle scroll-in motion. */
 :root{
-  --bg:#f5f7f9;
+  --bg:#f7f7f4;
   --surface:#ffffff;
-  --ink:#14212b;
-  --muted:#56656f;
-  --line:#dbe2e7;
+  --ink:#0f151b;
+  --muted:#5f6a72;
+  --line:#dcdfe0;
+  --line-strong:#0f151b;
   --accent:#1d5fd1;
   --accent-soft:#e3ecfb;
-  --spark:#e0683c;
+  --spark:#d8602f;
   --hero:#04123c;
   --hero-ink:#eaf2f6;
-  --hero-muted:#a9bde3;
+  --hero-muted:#c3d2ee;
+  --img-shadow:0 1px 2px rgba(3,10,40,.9),0 0 14px rgba(3,10,40,.85);
+  --cyan:#56d4ff;
   --font-display:"Manrope","Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
   --font-body:"Zen Kaku Gothic New","Manrope","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0e151b;--surface:#151f27;--ink:#e5edf2;--muted:#9babb6;--line:#27343e;
-    --accent:#6fa8ff;--accent-soft:#16264a;--spark:#f2875c;--hero:#030d2e;--hero-ink:#eef3fc;--hero-muted:#a3b6dc;color-scheme:dark;
+    --bg:#0b1116;--surface:#121b22;--ink:#e7eef2;--muted:#97a6b0;--line:#25313a;--line-strong:#e7eef2;
+    --accent:#6fa8ff;--accent-soft:#16264a;--spark:#f2875c;--hero:#030d2e;--hero-ink:#eef3fc;--hero-muted:#c3d2ee;color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0e151b;--surface:#151f27;--ink:#e5edf2;--muted:#9babb6;--line:#27343e;
-  --accent:#6fa8ff;--accent-soft:#16264a;--spark:#f2875c;--hero:#030d2e;--hero-ink:#eef3fc;--hero-muted:#a3b6dc;color-scheme:dark;
+  --bg:#0b1116;--surface:#121b22;--ink:#e7eef2;--muted:#97a6b0;--line:#25313a;--line-strong:#e7eef2;
+  --accent:#6fa8ff;--accent-soft:#16264a;--spark:#f2875c;--hero:#030d2e;--hero-ink:#eef3fc;--hero-muted:#c3d2ee;color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.85;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--hero)}
-a{color:var(--accent);text-underline-offset:3px}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
-.wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.narrow{max-width:880px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.9;letter-spacing:.03em;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+::selection{background:var(--accent);color:#fff}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.narrow{max-width:1200px}
 
 /* language switching */
 html[data-lang="en"] .ja, html:not([data-lang="en"]) .en{display:none !important}
 
-/* nav */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--hero) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;padding-block:12px;flex-wrap:wrap}
-.nav .name{font-family:var(--font-display);font-weight:800;font-size:15px;color:var(--hero-ink);text-decoration:none;letter-spacing:.04em}
-.nav-r{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
-.nav ul{display:flex;gap:4px 18px;list-style:none;margin:0;padding:0;flex-wrap:wrap;font-size:14px}
-.nav ul a{color:var(--hero-muted);text-decoration:none}
-.nav ul a:hover{color:var(--hero-ink)}
-.lang{display:inline-flex;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:2px;background:rgba(255,255,255,.04)}
-.lang button{font:600 12px/1 var(--font-display);letter-spacing:.06em;border:0;background:transparent;color:var(--hero-muted);padding:7px 12px;border-radius:999px;cursor:pointer}
-.lang button[aria-pressed="true"]{background:var(--hero-ink);color:var(--hero)}
+/* nav: transparent over the hero, a frosted bar once you scroll */
+.nav{position:fixed;inset:0 0 auto;z-index:20;padding-top:env(safe-area-inset-top,0px);
+  --n-ink:var(--hero-ink);--n-muted:var(--hero-muted);--n-line:rgba(255,255,255,.25);
+  transition:background .4s var(--ease),border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
+.nav.solid{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom-color:var(--line);
+  --n-ink:var(--ink);--n-muted:var(--muted);--n-line:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;padding-block:18px;flex-wrap:wrap;transition:padding .4s var(--ease)}
+.nav.solid .wrap{padding-block:12px}
+.nav .name{font-family:var(--font-display);font-weight:700;font-size:14px;color:var(--n-ink);text-decoration:none;letter-spacing:.16em;text-transform:uppercase}
+.nav .name .ja{letter-spacing:.2em}
+.nav-r{display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap}
+.nav ul{display:flex;gap:4px 26px;list-style:none;margin:0;padding:0;flex-wrap:wrap;font-size:13px;letter-spacing:.08em}
+.nav ul a{color:var(--n-muted);text-decoration:none;position:relative;padding-block:4px;transition:color .25s}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.nav ul a:hover{color:var(--n-ink)}
+.nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+.lang{display:inline-flex;border:1px solid var(--n-line);border-radius:999px;padding:2px}
+.lang button{font:600 11px/1 var(--font-display);letter-spacing:.1em;border:0;background:transparent;color:var(--n-muted);padding:7px 12px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s}
+.lang button[aria-pressed="true"]{background:var(--n-ink);color:var(--hero)}
+.nav.solid .lang button[aria-pressed="true"]{color:var(--bg)}
 
 /* hero */
 .hero{background:var(--hero);color:var(--hero-ink);position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(86,212,255,.6),transparent)}
-.hero .wrap{position:relative;padding-block:88px 72px;min-height:min(640px,78vw)}
-.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#56d4ff;margin:0 0 16px}
-h1{font-family:var(--font-display);font-weight:800;font-size:clamp(26px,3.6vw,42px);line-height:1.3;margin:0 0 20px;text-wrap:balance;letter-spacing:.01em}
-h1 .ja{font-family:"Zen Kaku Gothic New",var(--font-display);font-weight:900}
+.hero .wrap{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:120px 120px}
+.eyebrow{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--cyan);margin:0 0 28px;display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:40px;height:1px;background:currentColor}
+h1{font-family:var(--font-display);font-weight:300;font-size:clamp(30px,4.6vw,60px);line-height:1.28;margin:0 0 30px;letter-spacing:-.005em}
+h1 .ja{font-family:"Zen Kaku Gothic New",var(--font-display);font-weight:300;letter-spacing:.04em;font-size:.8em;line-height:1.5}
+h1 .en{font-weight:200;letter-spacing:-.02em}
 .nw{display:inline-block}
-h1 em{font-style:normal;background:linear-gradient(90deg,#56d4ff,#b9f0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .lead{font-size:16.5px;color:var(--hero-muted);max-width:34em;margin:0 0 28px}
-.idcard{display:flex;align-items:center;gap:16px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
-.idcard .txt{min-width:0;font-size:13.5px;color:var(--hero-muted);line-height:1.6}
-.idcard strong{display:block;color:var(--hero-ink);font-size:18px;font-family:var(--font-display);font-weight:800}
-.photo{flex:none;width:76px;height:76px;border-radius:50%;overflow:hidden;position:relative;background:linear-gradient(135deg,#0b2a6b,#1d5fd1);box-shadow:0 0 0 3px rgba(86,212,255,.45)}
+h1 em{font-style:normal;font-weight:500;background:linear-gradient(90deg,var(--cyan),#c3f2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:15.5px;line-height:2;color:var(--hero-muted);max-width:32em;margin:0 0 40px}
+.idcard{display:flex;align-items:center;gap:18px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16);max-width:32em}
+.idcard .txt{min-width:0;font-size:13px;color:var(--hero-muted);line-height:1.7}
+.idcard strong{display:block;color:var(--hero-ink);font-size:17px;font-family:var(--font-display);font-weight:600;letter-spacing:.08em;margin-bottom:2px}
+.photo{flex:none;width:72px;height:72px;border-radius:50%;overflow:hidden;position:relative;background:linear-gradient(135deg,#0b2a6b,#1d5fd1);box-shadow:0 0 0 1px rgba(86,212,255,.5),0 0 0 6px rgba(86,212,255,.08)}
 .photo img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
 .photo .ph{position:absolute;inset:0;display:grid;place-items:center;font:800 22px var(--font-display);color:#dff5f0;letter-spacing:.04em}
-.photo.lg{width:160px;height:160px;box-shadow:0 0 0 4px var(--accent-soft)}
-.photo.lg .ph{font-size:40px}
+.photo.lg{width:220px;height:220px;border-radius:50%;box-shadow:none}
+.photo.lg .ph{font-size:48px}
 .hero-bg{position:absolute;inset:0;background:#04123c url("hero-brain.jpg") right center/cover no-repeat}
 .hero-bg::before{content:"";position:absolute;left:74%;top:56%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
   background:radial-gradient(circle,rgba(120,200,255,.38),rgba(80,140,255,.12) 45%,transparent 70%);mix-blend-mode:screen;animation:breathe 5.5s ease-in-out infinite}
-.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,18,60,.94) 0%,rgba(4,18,60,.8) 36%,rgba(4,18,60,.25) 55%,transparent 68%)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,18,60,.95) 0%,rgba(4,18,60,.88) 38%,rgba(4,18,60,.3) 58%,transparent 70%),linear-gradient(0deg,rgba(4,18,60,.6),transparent 30%)}
 .hero-bg canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;mix-blend-mode:screen}
-.hero-in{position:relative;z-index:2;max-width:min(500px,48vw)}
-@media (max-width:760px){.hero-in{max-width:none}}
+.hero-in{position:relative;z-index:2;max-width:min(620px,54vw)}
+.hero-side{position:absolute;z-index:2;right:max(22px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);margin:0;writing-mode:vertical-rl;font:400 10.5px var(--font-mono);letter-spacing:.32em;text-transform:uppercase;white-space:nowrap;color:rgba(234,242,246,.55)}
+.scroll-cue{position:absolute;z-index:2;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--hero-muted);text-decoration:none;font:400 10px var(--font-mono);letter-spacing:.3em;text-transform:uppercase}
+.scroll-cue i{display:block;width:1px;height:56px;background:rgba(255,255,255,.18);position:relative;overflow:hidden}
+.scroll-cue i::after{content:"";position:absolute;left:0;top:0;width:1px;height:100%;background:var(--cyan);animation:drip 2.2s var(--ease) infinite}
+@keyframes drip{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
 @keyframes breathe{0%,100%{opacity:.45;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
-@media (prefers-reduced-motion: reduce){.hero-bg::before{animation:none}}
+/* hero entrance */
+.js .hero-in > *{opacity:0;transform:translateY(22px);animation:rise 1.1s var(--ease) forwards}
+.js .hero-in > :nth-child(2){animation-delay:.12s}
+.js .hero-in > :nth-child(3),.js .hero-in > :nth-child(4){animation-delay:.28s}
+.js .hero-in > :nth-child(5){animation-delay:.42s}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.hero-bg::before,.scroll-cue i::after{animation:none}.js .hero-in > *{animation:none;opacity:1;transform:none}}
 
-/* sections */
-section{padding-block:64px}
-section + section{border-top:1px solid var(--line)}
-.kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
-h2{font-family:var(--font-display);font-weight:800;font-size:clamp(24px,4vw,32px);margin:0 0 10px;text-wrap:balance;line-height:1.35}
-h2 .ja{font-family:"Zen Kaku Gothic New",var(--font-display);font-weight:700}
+/* sections: index number + huge thin title, lead column + content column */
+.sec{padding-block:clamp(88px,12vw,160px) 0}
+.sec:last-of-type{padding-bottom:clamp(88px,12vw,160px)}
+.sec-head{margin-bottom:clamp(40px,6vw,72px)}
+.kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;display:flex;align-items:center;gap:14px}
+.kicker .no{color:var(--accent);font-weight:500}
+.kicker .no::after{content:"";display:inline-block;width:36px;height:1px;background:currentColor;vertical-align:middle;margin-left:14px}
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;border-bottom:1px solid var(--line-strong);padding-bottom:18px}
+.display{margin:0;font-family:var(--font-display);font-weight:200;font-size:clamp(52px,10vw,132px);line-height:.95;letter-spacing:-.045em;color:var(--ink)}
+.sec-title h2{margin:0;font-family:var(--font-body);font-weight:500;font-size:clamp(15px,1.6vw,18px);letter-spacing:.2em;line-height:1.6;color:var(--ink)}
+.sec-title h2 .en{font-family:var(--font-display);letter-spacing:.08em}
+html[data-lang="en"] h2.dup{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sec-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:32px clamp(32px,6vw,96px);align-items:start}
+.sec-body.solo{grid-template-columns:minmax(0,1fr)}
+.sec-lead{position:sticky;top:96px}
+.sec-lead > p:first-child{margin:0;font-size:15px;line-height:2;color:var(--ink)}
+.sec-main{min-width:0}
 .sec-sub{color:var(--muted);margin:0 0 32px;max-width:40em}
-h3{font-family:var(--font-display);font-weight:700;font-size:18px;margin:0 0 8px;line-height:1.5}
+h3{font-family:var(--font-display);font-weight:700;font-size:18px;margin:0 0 8px;line-height:1.55}
 
-.primer{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.primer > div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
-.primer p{margin:0;font-size:15px;color:var(--muted)}
-.primer h3{font-size:16px;color:var(--ink);display:flex;align-items:center;gap:10px}
-.primer svg{flex:none;width:26px;height:26px;stroke:var(--accent);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* basics: three columns divided by hairlines */
+.primer{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border-top:1px solid var(--line)}
+.primer{column-gap:48px}
+.primer > div{padding:28px 0 8px;position:relative}
+.primer > div + div::before{content:"";position:absolute;left:-24px;top:0;bottom:0;width:1px;background:var(--line)}
+.primer p{margin:0;font-size:14.5px;color:var(--muted)}
+.primer h3{font-size:16px;color:var(--ink);margin-bottom:10px}
 
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.steps li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 24px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.steps .num{display:flex;align-items:baseline;gap:10px;font-family:var(--font-mono);font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.steps .num b{font-family:var(--font-display);font-size:30px;font-weight:800;color:var(--accent);letter-spacing:0}
-.steps p{margin:0;font-size:15px;color:var(--muted)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px}
-.tag{font-size:12px;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;line-height:1.8}
-.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-12px 0 24px;font:500 13px var(--font-mono);color:var(--muted)}
+.art{margin:0 0 22px;aspect-ratio:16/10;border-radius:2px;background:#04123c;overflow:hidden}
+.art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.primer > div:hover .art img{transform:scale(1.05)}
+
+/* research: numbered rows */
+.flow{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:0 0 20px;font:400 12px var(--font-mono);letter-spacing:.08em;color:var(--muted)}
 .flow span{color:var(--accent)}
-.grant{margin-top:24px;display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px;font-size:15px}
-.grant .k{flex:none;font-family:var(--font-mono);font-size:11.5px;color:var(--spark);border:1px solid var(--spark);border-radius:6px;padding:2px 8px;letter-spacing:.06em;margin-top:3px}
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:4px 32px;padding:36px 0;border-bottom:1px solid var(--line);position:relative}
+.steps li::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--accent);transition:width .8s var(--ease)}
+.steps li:hover::before{width:100%}
+.steps .num{grid-row:1 / span 4;display:flex;flex-direction:column;gap:4px;font-family:var(--font-mono);font-size:11.5px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}
+.steps .num b{font-family:var(--font-display);font-size:64px;font-weight:200;line-height:1;color:var(--accent);letter-spacing:-.04em}
+.steps h3{font-size:19px}
+.steps p{margin:0;font-size:15px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px 8px;padding-top:14px}
+.tag{font:400 11.5px/1.9 var(--font-mono);letter-spacing:.04em;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:999px;padding:0 11px}
+.grant{margin-top:40px;display:flex;gap:20px;align-items:flex-start;padding:24px 0 0;border-top:1px solid var(--line-strong);font-size:15px}
+.grant .k{flex:none;font-family:var(--font-mono);font-size:11px;color:var(--spark);letter-spacing:.18em;margin-top:4px}
 
-.pubnote{font-size:13px;color:var(--muted);margin:-16px 0 24px}
+/* publications */
+.pubnote{font-size:12.5px;color:var(--muted);margin:18px 0 0}
 .pubnote .me{color:var(--spark);font-weight:700}
-.year{display:grid;grid-template-columns:80px 1fr;gap:16px;padding-block:16px;border-top:1px solid var(--line)}
-.year:first-of-type{border-top:0}
-.year > span{font-family:var(--font-display);font-weight:800;font-size:20px;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.4}
-.year ol{list-style:none;margin:0;padding:0;display:grid;gap:16px;min-width:0}
-.pub{font-size:14.5px;line-height:1.7;overflow-wrap:anywhere}
-.pub .t{display:block;font-weight:700;font-size:15px;color:var(--ink)}
+.year{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px 24px;padding-block:28px;border-top:1px solid var(--line)}
+.year:first-of-type{border-top:1px solid var(--line-strong)}
+.year > span{font-family:var(--font-display);font-weight:200;font-size:40px;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1}
+.year ol{list-style:none;margin:0;padding:0;display:grid;gap:22px;min-width:0}
+.pub{font-size:14px;line-height:1.75;overflow-wrap:anywhere;color:var(--muted)}
+.pub .t{display:block;font-weight:700;font-size:15px;color:var(--ink);margin-bottom:2px}
 .pub .a{color:var(--muted)}
 .pub .me{color:var(--spark);font-weight:700}
-.pub .lead-badge{font-size:11px;border:1px solid var(--spark);color:var(--spark);border-radius:4px;padding:0 5px;margin-left:6px;white-space:nowrap;vertical-align:1px;font-weight:500}
-.pub .doi{font-family:var(--font-mono);font-size:12px}
-details{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 20px}
-details:first-of-type{margin-top:32px}
-summary{cursor:pointer;font-family:var(--font-display);font-weight:700;font-size:16px;padding-block:10px}
-.simple{margin:0 0 14px;padding-left:1.2em;display:grid;gap:10px;font-size:14.5px}
-.more{margin-top:24px;font-size:14px}
+.pub .lead-badge{font:500 10.5px var(--font-mono);letter-spacing:.06em;border:1px solid var(--spark);color:var(--spark);border-radius:999px;padding:1px 8px;margin-left:8px;white-space:nowrap;vertical-align:2px}
+.pub .doi{font-family:var(--font-mono);font-size:11.5px}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+details:first-of-type{margin-top:48px}
+summary{cursor:pointer;font-family:var(--font-display);font-weight:600;font-size:16px;letter-spacing:.06em;padding:22px 40px 22px 0;list-style:none;position:relative;transition:color .25s}
+summary::-webkit-details-marker{display:none}
+summary::before,summary::after{content:"";position:absolute;right:6px;top:50%;width:16px;height:1px;background:currentColor;transition:transform .4s var(--ease)}
+summary::after{transform:rotate(90deg)}
+details[open] > summary::after{transform:rotate(0)}
+summary:hover{color:var(--accent)}
+.simple{margin:0 0 24px;padding-left:1.2em;display:grid;gap:10px;font-size:14.5px;color:var(--muted)}
+.more{margin-top:32px;font-size:13.5px;color:var(--muted)}
 
-/* activity reports (news) */
-.news{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.news li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
-.news time{font-family:var(--font-display);font-weight:800;font-size:15px;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.7}
-.news .cat{display:inline-block;font-size:11.5px;line-height:1.8;border-radius:999px;padding:0 10px;margin-right:8px;background:var(--accent-soft);color:var(--accent);vertical-align:1px;white-space:nowrap}
+/* activity reports (news): hairline rows */
+.news{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-strong)}
+.news li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 24px;padding:24px 8px 24px 0;border-bottom:1px solid var(--line);position:relative;transition:padding .45s var(--ease),background .45s}
+.news li:hover{padding-left:14px;background:color-mix(in srgb,var(--accent) 4%,transparent)}
+.news li::before{content:"";position:absolute;left:0;top:24px;bottom:24px;width:2px;background:var(--accent);transform:scaleY(0);transition:transform .45s var(--ease)}
+.news li:hover::before{transform:scaleY(1)}
+.news time{font-family:var(--font-mono);font-weight:400;font-size:13px;letter-spacing:.06em;color:var(--muted);font-variant-numeric:tabular-nums;line-height:2}
+.news .cat{display:inline-block;font:500 10.5px/1.9 var(--font-mono);letter-spacing:.1em;border-radius:999px;padding:0 10px;margin:0 10px 4px 0;background:var(--accent-soft);color:var(--accent);vertical-align:2px;white-space:nowrap}
 .news .cat.talk{background:color-mix(in srgb,var(--spark) 14%,transparent);color:var(--spark)}
 .news .cat.paper{background:color-mix(in srgb,#1f9d6b 14%,transparent);color:#17865a}
 :root[data-theme="dark"] .news .cat.paper{color:#5fd3a0}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .news .cat.paper{color:#5fd3a0}}
 .news .cat.fund{background:transparent;border:1px solid var(--line);color:var(--muted)}
-.news time{font-size:14px}
-#news details .news{margin:6px 0 14px}
-#news details .news li{border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0;background:transparent}
-.news h3{display:inline;font-size:15.5px;margin:0}
-.news p{margin:4px 0 0;font-size:14.5px;color:var(--muted)}
-@media (max-width:560px){.news li{grid-template-columns:1fr;padding:16px 18px}}
+#news details{margin-top:0;border-top:0}
+#news details .news{margin:0 0 14px;border-top:1px solid var(--line)}
+.news h3{display:inline;font-size:15.5px;margin:0;font-family:var(--font-body);font-weight:700;letter-spacing:.03em}
+.news p{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+@media (max-width:560px){.news li{grid-template-columns:1fr;padding:20px 0}.news li:hover{padding-left:0}}
 
-.collab-band{background:var(--hero);color:var(--hero-ink)}
-.collab-band .kicker{color:var(--spark)}
-.collab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+/* collaborators band */
+.collab-band{background:var(--hero);color:var(--hero-ink);margin-top:clamp(88px,12vw,160px);padding-block:clamp(80px,11vw,140px);position:relative;overflow:hidden}
+.collab-band::before{content:"Let's work together";position:absolute;left:-1vw;bottom:-.18em;font:200 clamp(64px,13vw,190px)/1 var(--font-display);letter-spacing:-.05em;color:rgba(255,255,255,.04);white-space:nowrap;pointer-events:none}
+.collab-bg{position:absolute;inset:0;pointer-events:none}
+.collab-bg img{width:100%;height:100%;object-fit:cover;object-position:62% center;display:block}
+.collab-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,18,60,.96) 0%,rgba(4,18,60,.92) 36%,rgba(4,18,60,.7) 46%,rgba(4,18,60,0) 62%),linear-gradient(0deg,rgba(4,18,60,.5),transparent 30%)}
+.collab-band:has(.collab-bg){padding-block:clamp(96px,12vw,170px)}
+.collab-band:has(.collab-bg)::before{display:none}
+.collab-bg ~ .collab{grid-template-columns:minmax(0,520px);gap:36px}
+@media (max-width:760px){
+  .collab-band:has(.collab-bg){padding-top:0}
+  .collab-bg{position:relative;inset:auto;height:62vw;margin-bottom:8px}
+  .collab-bg img{object-position:68% center}
+  .collab-bg::after{background:linear-gradient(0deg,var(--hero) 0%,rgba(4,18,60,0) 45%)}
+}
+.collab-band .kicker{color:var(--hero-muted)}
+.collab-band .kicker .no{color:var(--spark)}
+.collab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px clamp(40px,7vw,110px);align-items:start;position:relative}
+.collab h2{font-family:var(--font-body);font-weight:300;font-size:clamp(30px,4.4vw,52px);line-height:1.35;letter-spacing:.04em;margin:18px 0 24px}
+.collab h2 .en{font-family:var(--font-display);font-weight:200;letter-spacing:-.03em}
 .collab p{color:var(--hero-muted)}
-.collab ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.collab li{position:relative;padding:12px 16px 12px 40px;border:1px solid rgba(255,255,255,.12);border-radius:12px;font-size:15px;background:rgba(255,255,255,.03)}
-.collab li::before{content:"";position:absolute;left:16px;top:21px;width:10px;height:10px;border-radius:50%;background:#56d4ff;box-shadow:0 0 10px #56d4ff}
-.contact{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px}
-.contact code{font-family:var(--font-mono);font-size:14px;color:var(--hero-ink);background:rgba(255,255,255,.08);padding:6px 12px;border-radius:8px;user-select:all;overflow-wrap:anywhere}
-.contact button{font:600 13px var(--font-display);border:0;background:#56d4ff;color:#031432;border-radius:8px;padding:8px 16px;cursor:pointer}
+.collab ul{margin:0;padding:0;list-style:none;counter-reset:c;border-top:1px solid rgba(255,255,255,.2)}
+.collab li{position:relative;padding:20px 0 20px 52px;border-bottom:1px solid rgba(255,255,255,.12);font-size:15px;counter-increment:c;transition:padding .45s var(--ease)}
+.collab li::before{content:counter(c,decimal-leading-zero);position:absolute;left:0;top:22px;font:400 11.5px var(--font-mono);letter-spacing:.1em;color:var(--cyan)}
+.collab li:hover{padding-left:60px}
+.contact{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:15px}
+.contact code{font-family:var(--font-mono);font-size:14px;color:var(--hero-ink);padding:10px 0;border-bottom:1px solid rgba(255,255,255,.35);user-select:all;overflow-wrap:anywhere;margin-right:8px}
+.contact button{font:600 12px var(--font-display);letter-spacing:.12em;border:1px solid var(--cyan);background:transparent;color:var(--cyan);border-radius:999px;padding:11px 22px;cursor:pointer;transition:background .3s,color .3s}
+.contact button:hover{background:var(--cyan);color:#031432}
 
-.prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px 40px;align-items:start}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
-dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14.5px}
-dt{font-family:var(--font-mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* profile */
+.prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px clamp(40px,7vw,96px);align-items:start}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px 48px}
+.cols h3{font-size:12px;font-family:var(--font-mono);font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.cols h3 .ja{font-family:var(--font-body);letter-spacing:.2em}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 20px;font-size:14.5px}
+dt{font-family:var(--font-mono);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:2.1}
 dd{margin:0;min-width:0}
-.links{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;margin-top:24px}
-.links a{font-family:var(--font-display);font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin-top:36px}
+.links a{font-family:var(--font-display);font-weight:600;letter-spacing:.1em;text-decoration:none;border:1px solid var(--line-strong);color:var(--ink);border-radius:999px;padding:9px 20px;transition:background .3s,color .3s}
+.links a:hover{background:var(--ink);color:var(--bg)}
 
-footer{border-top:1px solid var(--line);padding-block:28px;font-size:13px;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center}
+/* footer */
+footer{border-top:1px solid var(--line);padding-block:48px 32px;font-size:12.5px;color:var(--muted)}
+.wordmark{margin:0 0 28px;font:200 clamp(40px,8.5vw,120px)/1 var(--font-display);letter-spacing:-.05em;color:var(--ink)}
+.foot-row{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;font-family:var(--font-mono);letter-spacing:.04em}
 .visits{display:flex;gap:14px;font-variant-numeric:tabular-nums}
 .visits[hidden]{display:none}
 .visits b{font-family:var(--font-mono);font-weight:500;color:var(--ink);margin-left:4px}
 
+/* fixed section index (wide screens) */
+.pager{position:fixed;z-index:15;right:22px;top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:10px;opacity:0;pointer-events:none;transition:opacity .5s}
+.pager.show{opacity:1;pointer-events:auto}
+.pager a{display:flex;align-items:center;justify-content:flex-end;gap:10px;font:400 10px var(--font-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;white-space:nowrap}
+.pager a span{opacity:0;transform:translateX(6px);transition:opacity .3s,transform .3s var(--ease)}
+.pager a b{font-weight:500}
+.pager a::after{content:"";width:14px;height:1px;background:currentColor;transition:width .4s var(--ease)}
+.pager a.on,.pager a:hover{color:var(--accent)}
+.pager a.on::after{width:30px}
+.pager a:hover span,.pager a.on span{opacity:1;transform:none}
+@media (min-width:1320px){.pager{display:flex}}
+
+/* readability: any text that sits on a photo gets the same light colour + soft dark halo */
+.nav:not(.solid) .wrap,.hero .wrap,.hero-side,.scroll-cue,.collab{text-shadow:var(--img-shadow)}
+.nav:not(.solid)::before{content:"";position:absolute;inset:0 0 -40px;background:linear-gradient(180deg,rgba(4,18,60,.75),rgba(4,18,60,0));pointer-events:none;z-index:-1}
+.nav:not(.solid) ul a{color:var(--hero-ink)}
+.hero-side{color:rgba(234,242,246,.85)}
+.scroll-cue{color:var(--hero-ink)}
+.pager a{color:var(--ink)}
+.pager a b{font-weight:600}
+.pager{text-shadow:none}
+h1 em{text-shadow:none;filter:drop-shadow(0 0 10px rgba(3,10,40,.8))}
+.lang button,.contact button,.contact code,.tag{text-shadow:none}
+
+/* scroll-in reveal */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.js .rv{opacity:1;transform:none;transition:none}}
+@media print{.js .rv{opacity:1;transform:none}.nav,.pager,.cursor,.scroll-cue{display:none}}
+
+/* cursor follower (mouse only) */
+.cursor{position:fixed;left:0;top:0;z-index:50;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--cyan);pointer-events:none;mix-blend-mode:difference;transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s,border-color .3s;border:1px solid transparent;opacity:0}
+.cursor.live{opacity:1}
+.cursor.on{width:44px;height:44px;margin:-22px 0 0 -22px;background:transparent;border-color:var(--cyan)}
+
+@media (max-width:900px){
+  .sec-body{grid-template-columns:1fr}
+  .sec-lead{position:static}
+  .hero-side{display:none}
+}
 @media (max-width:760px){
-  .hero-bg{inset:0 0 auto;height:min(64vw,340px);background-position:82% center}
-  .hero-bg::after{background:linear-gradient(180deg,transparent 55%,var(--hero) 100%)}
-  .hero .wrap{padding-block:min(60vw,320px) 36px;min-height:0}
+  .hero-bg{inset:0 0 auto;height:min(68vw,360px);background-position:82% center}
+  .hero-bg::after{background:linear-gradient(180deg,transparent 50%,var(--hero) 100%)}
+  .hero .wrap{min-height:0;padding-block:min(62vw,330px) 56px;justify-content:flex-start}
+  .hero-in{max-width:none}
+  .scroll-cue{display:none}
   .collab{grid-template-columns:1fr}
   .prof{grid-template-columns:1fr}
+  .photo.lg{width:160px;height:160px}
+  .primer > div{padding:24px 0 16px;border-bottom:1px solid var(--line)}
+  .primer > div + div::before{display:none}
+  .steps li{grid-template-columns:1fr}
+  .steps .num{grid-row:auto;flex-direction:row;align-items:baseline;gap:12px}
+  .steps .num b{font-size:44px}
 }
 @media (max-width:560px){
-  .year{grid-template-columns:1fr;gap:4px}
+  .year{grid-template-columns:1fr;gap:12px}
+  .year > span{font-size:32px}
   .nav ul{display:none}
+  .nav .wrap{padding-block:14px}
 }
 </style>
 </head>
 <body>
 
-<nav class="nav" aria-label="Menu">
+<nav class="nav" id="nav" aria-label="Menu">
   <div class="wrap">
     <a class="name" href="#top"><span class="ja">宮内 貴之</span><span class="en">Takayuki Miyauchi</span></a>
     <div class="nav-r">
@@ -233,35 +363,53 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
         </div>
       </div>
     </div>
+    <p class="hero-side" aria-hidden="true">Takayuki Miyauchi — OT, PhD</p>
+    <a class="scroll-cue" href="#research" aria-label="下へスクロール / Scroll down"><span>Scroll</span><i></i></a>
   </header>
 
-  <section class="wrap narrow" aria-labelledby="primer-h">
-    <p class="kicker">Basics</p>
-    <h2 id="primer-h"><span class="ja">はじめての方へ</span><span class="en">Three key ideas</span></h2>
-    <p class="sec-sub"><span class="ja">研究の話に入る前に、よく出てくる3つの言葉をかんたんに説明します。</span><span class="en">A quick guide to three terms that come up throughout this page.</span></p>
+  <section class="sec" aria-labelledby="primer-h">
+    <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker"><span class="no">00</span>Basics</p>
+      <div class="sec-title"><p class="display" aria-hidden="true">Basics</p><h2 id="primer-h"><span class="ja">はじめての方へ</span><span class="en">Three key ideas</span></h2></div>
+    </header>
+    <div class="sec-body">
+    <aside class="sec-lead"><p><span class="ja">研究の話に入る前に、よく出てくる3つの言葉をかんたんに説明します。</span><span class="en">A quick guide to three terms that come up throughout this page.</span></p></aside>
+    <div class="sec-main">
     <div class="primer">
       <div>
-        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21v-4a5 5 0 0 1 10 0v4"/><circle cx="12" cy="7" r="3.5"/><path d="M4 12h3M17 12h3"/></svg><span class="ja">作業療法（OT）</span><span class="en">Occupational therapy</span></h3>
+        <figure class="art"><img src="basics-ot.jpg" alt="マグカップを持つ手を支える作業療法士の手" width="1200" height="750" decoding="async"></figure>
+        <h3><span class="ja">作業療法（OT）</span><span class="en">Occupational therapy</span></h3>
         <p class="ja">食事・着替え・トイレ・仕事・趣味など、その人にとって大切な「作業」をもう一度できるように支えるリハビリテーションです。作業療法士は国家資格の専門職です。</p>
         <p class="en">Rehabilitation that helps people get back to the activities that matter to them, such as eating, dressing, toileting, work and hobbies. Occupational therapists are licensed health professionals.</p>
       </div>
       <div>
-        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a4 4 0 0 0-4 4 3.5 3.5 0 0 0-1 6.5A3.5 3.5 0 0 0 9 19h1V4z"/><path d="M15 4a4 4 0 0 1 4 4 3.5 3.5 0 0 1 1 6.5A3.5 3.5 0 0 1 15 19h-1V4z"/></svg><span class="ja">高次脳機能障害</span><span class="en">Cognitive dysfunction</span></h3>
+        <figure class="art"><img src="basics-brain.jpg" alt="光る神経ネットワークの脳。一部がオレンジ色に光っている" width="1200" height="750" decoding="async"></figure>
+        <h3><span class="ja">高次脳機能障害</span><span class="en">Cognitive dysfunction</span></h3>
         <p class="ja">脳の損傷によって、注意・記憶・計画を立てる力・言葉・空間の認識などがうまく働かなくなる状態です。見た目ではわかりにくく、「見えない障害」とも呼ばれます。</p>
         <p class="en">When brain injury affects attention, memory, planning, language or spatial awareness. Because it is hard to notice from the outside, it is often called an "invisible disability."</p>
       </div>
       <div>
-        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><span class="ja">急性期リハビリテーション</span><span class="en">Acute-phase rehab</span></h3>
+        <figure class="art"><img src="basics-acute.jpg" alt="病室でベッドから起き上がる患者を支えるセラピスト" width="1200" height="750" decoding="async"></figure>
+        <h3><span class="ja">急性期リハビリテーション</span><span class="en">Acute-phase rehab</span></h3>
         <p class="ja">発症や手術の直後、病院で治療を受けている時期から始めるリハビリです。早く始めることで、その後の回復や生活に良い影響があると考えられています。</p>
         <p class="en">Rehabilitation that starts in hospital right after onset or surgery. Starting early is thought to support better recovery and daily life later on.</p>
       </div>
     </div>
+    </div>
+    </div>
+    </div>
   </section>
 
-  <section class="wrap narrow" id="research" aria-labelledby="research-h">
-    <p class="kicker">Research</p>
-    <h2 id="research-h"><span class="ja">研究内容</span><span class="en">Research</span></h2>
-    <p class="sec-sub"><span class="ja">脳卒中のあとに起こる「注意障害」を中心に、評価の方法を見直し、それを日常生活の自立に結びつけることを目指しています。</span><span class="en">My work focuses on attention deficits after stroke: rethinking how we assess them, and linking that assessment to independence in daily life.</span></p>
+  <section class="sec" id="research" aria-labelledby="research-h">
+    <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker"><span class="no">01</span>Research</p>
+      <div class="sec-title"><p class="display" aria-hidden="true">Research</p><h2 class="dup" id="research-h"><span class="ja">研究内容</span><span class="en">Research</span></h2></div>
+    </header>
+    <div class="sec-body">
+    <aside class="sec-lead"><p><span class="ja">脳卒中のあとに起こる「注意障害」を中心に、評価の方法を見直し、それを日常生活の自立に結びつけることを目指しています。</span><span class="en">My work focuses on attention deficits after stroke: rethinking how we assess them, and linking that assessment to independence in daily life.</span></p></aside>
+    <div class="sec-main">
     <p class="flow" aria-hidden="true"><span>01 見る / Observe</span>→<span>02 つなぐ / Connect</span>→<span>03 確かめる / Validate</span></p>
     <ol class="steps">
       <li>
@@ -291,12 +439,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
       <div class="ja">日本学術振興会 科学研究費助成事業 若手研究（2025〜2027年度, 研究代表者）<br>「脳卒中後の注意障害に対する客観的評価法の再考 ― 行動観察評価の有用性 ―」</div>
       <div class="en">JSPS Grant-in-Aid for Early-Career Scientists (2025–2027, Principal Investigator)<br>"Rethinking objective assessment of post-stroke attention deficits: the value of observational rating"</div>
     </div>
+    </div>
+    </div>
+    </div>
   </section>
 
-  <section class="wrap narrow" id="news" aria-labelledby="news-h">
-    <p class="kicker">News</p>
-    <h2 id="news-h"><span class="ja">活動報告</span><span class="en">News</span></h2>
-    <p class="sec-sub"><span class="ja">論文の発表や講演、学会発表、研究費の採択など、最近の活動をお知らせします。</span><span class="en">Recent papers, talks, conference presentations and research grants.</span></p>
+  <section class="sec" id="news" aria-labelledby="news-h">
+    <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker"><span class="no">02</span>News</p>
+      <div class="sec-title"><p class="display" aria-hidden="true">News</p><h2 class="dup" id="news-h"><span class="ja">活動報告</span><span class="en">News</span></h2></div>
+    </header>
+    <div class="sec-body">
+    <aside class="sec-lead"><p><span class="ja">論文の発表や講演、学会発表、研究費の採択など、最近の活動をお知らせします。</span><span class="en">Recent papers, talks, conference presentations and research grants.</span></p></aside>
+    <div class="sec-main">
     <!--
       活動報告の追加方法：下の <ol class="news"> の一番上に、次の <li> をコピーして書き換えてください（新しいものが上）。
       分類：講演 = class="cat talk"（オレンジ）／学会発表 = class="cat"（青）／論文 = class="cat paper"（緑）／研究費 = class="cat fund"（灰）
@@ -464,13 +620,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
       </ol>
     </details>
     <p class="more"><span class="ja">これより前の発表を含む一覧は <a href="https://researchmap.jp/tkyk-miyauchi/presentations" target="_blank" rel="noopener">researchmap</a> をご覧ください。</span><span class="en">For the full list of presentations, see <a href="https://researchmap.jp/tkyk-miyauchi/presentations?lang=en" target="_blank" rel="noopener">researchmap</a>.</span></p>
+    </div>
+    </div>
+    </div>
   </section>
 
-  <section class="wrap narrow" id="publications" aria-labelledby="pub-h">
-    <p class="kicker">Publications</p>
-    <h2 id="pub-h"><span class="ja">業績</span><span class="en">Publications</span></h2>
-    <p class="sec-sub"><span class="ja">査読付き論文（20編）を新しい順に掲載しています。</span><span class="en">Peer-reviewed articles (20), newest first.</span></p>
-    <p class="pubnote"><span class="ja"><span class="me">色付きの名前</span>は本人、<span class="me">筆頭</span>は筆頭著者の論文です。</span><span class="en"><span class="me">Highlighted name</span> = me; <span class="me">1st</span> = first-authored.</span></p>
+  <section class="sec" id="publications" aria-labelledby="pub-h">
+    <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker"><span class="no">03</span>Publications</p>
+      <div class="sec-title"><p class="display" aria-hidden="true">Publications</p><h2 class="dup" id="pub-h"><span class="ja">業績</span><span class="en">Publications</span></h2></div>
+    </header>
+    <div class="sec-body">
+    <aside class="sec-lead"><p><span class="ja">査読付き論文（20編）を新しい順に掲載しています。</span><span class="en">Peer-reviewed articles (20), newest first.</span></p><p class="pubnote"><span class="ja"><span class="me">色付きの名前</span>は本人、<span class="me">筆頭</span>は筆頭著者の論文です。</span><span class="en"><span class="me">Highlighted name</span> = me; <span class="me">1st</span> = first-authored.</span></p></aside>
+    <div class="sec-main">
 
     <div class="year"><span>2026</span><ol>
       <li class="pub"><span class="t">Physical function varies according to characteristics of executive dysfunction in patients with stroke.</span><span class="a">Sakai K, Hosoi Y, Harada Y, Kato Y, Tanabe J, <span class="me">Miyauchi T</span>.</span> <i>International Journal of Clinical and Health Psychology</i> 26(3): 100725. <a class="doi" href="https://doi.org/10.1016/j.ijchp.2026.100725" target="_blank" rel="noopener">doi:10.1016/j.ijchp.2026.100725</a></li>
@@ -540,12 +703,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
       </ul>
     </details>
     <p class="more"><span class="ja">学会発表などを含む全業績は <a href="https://researchmap.jp/tkyk-miyauchi" target="_blank" rel="noopener">researchmap</a> をご覧ください。</span><span class="en">For a complete list including conference presentations, see <a href="https://researchmap.jp/tkyk-miyauchi?lang=en" target="_blank" rel="noopener">researchmap</a>.</span></p>
+    </div>
+    </div>
+    </div>
   </section>
 
   <section class="collab-band" id="collaborate" aria-labelledby="collab-h">
-    <div class="wrap narrow collab">
+    <div class="collab-bg" aria-hidden="true"><img src="collab-bg.jpg" alt="" decoding="async" onerror="this.parentNode.remove()"></div>
+    <div class="wrap collab">
       <div>
-        <p class="kicker">Call for collaborators</p>
+        <p class="kicker"><span class="no">04</span>Call for collaborators</p>
         <h2 id="collab-h"><span class="ja">共同研究者を<br>募集しています</span><span class="en">Let's work together</span></h2>
         <p class="ja">臨床の「気になる」を、一緒に研究のかたちにしませんか。所属や職種、経験年数は問いません。</p>
         <p class="en">Have a clinical question you'd like to turn into research? I welcome collaborators from any institution, profession or career stage.</p>
@@ -563,9 +730,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
     </div>
   </section>
 
-  <section class="wrap narrow" id="profile" aria-labelledby="profile-h">
-    <p class="kicker">Profile</p>
-    <h2 id="profile-h"><span class="ja">プロフィール</span><span class="en">Profile</span></h2>
+  <section class="sec" id="profile" aria-labelledby="profile-h">
+    <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker"><span class="no">05</span>Profile</p>
+      <div class="sec-title"><p class="display" aria-hidden="true">Profile</p><h2 class="dup" id="profile-h"><span class="ja">プロフィール</span><span class="en">Profile</span></h2></div>
+    </header>
+    <div class="sec-body solo">
+    <div class="sec-main">
     <div class="prof">
       <div class="photo lg"><img src="photo.jpg" alt="宮内貴之 / Takayuki Miyauchi" onerror="this.remove()"><span class="ph" aria-hidden="true">TM</span></div>
       <div>
@@ -594,16 +766,30 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
         </div>
       </div>
     </div>
+    </div>
+    </div>
+    </div>
   </section>
 </main>
 
+<nav class="pager" aria-hidden="true">
+  <a href="#research" data-sec="research"><span>Research</span><b>01</b></a>
+  <a href="#news" data-sec="news"><span>News</span><b>02</b></a>
+  <a href="#publications" data-sec="publications"><span>Publications</span><b>03</b></a>
+  <a href="#collaborate" data-sec="collaborate"><span>Collaborate</span><b>04</b></a>
+  <a href="#profile" data-sec="profile"><span>Profile</span><b>05</b></a>
+</nav>
+
 <footer>
-  <div class="wrap narrow">
-    <span>© Takayuki Miyauchi · <span class="ja">最終更新 2026年11月</span><span class="en">Updated November 2026</span></span>
+  <div class="wrap">
+    <p class="wordmark" aria-hidden="true">Takayuki Miyauchi</p>
+    <div class="foot-row">
+    <span>© Takayuki Miyauchi · <span class="ja">最終更新 2026年12月</span><span class="en">Updated December 2026</span></span>
     <span class="visits" id="visits" hidden aria-label="訪問者数 / Visitors">
       <span><span class="ja">今日の訪問者</span><span class="en">Today</span><b id="v-today">–</b></span>
       <span><span class="ja">累計</span><span class="en">Total</span><b id="v-total">–</b></span>
     </span>
+    </div>
   </div>
 </footer>
 
@@ -671,6 +857,40 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
   function loop(t){draw(t);if(!reduce)requestAnimationFrame(loop)}
   size();window.addEventListener('resize',function(){size();if(reduce)draw(0)});
   if(reduce)draw(0);else requestAnimationFrame(loop);
+})();
+</script>
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* nav turns solid after the hero; section index appears */
+  var nav=document.getElementById('nav'),pager=document.querySelector('.pager'),hero=document.querySelector('.hero');
+  function onScroll(){var y=window.scrollY;nav.classList.toggle('solid',y>40);var cb=document.getElementById('collaborate').getBoundingClientRect(),mid=window.innerHeight/2;pager.classList.toggle('show',y>hero.offsetHeight*.6&&!(cb.top<mid+120&&cb.bottom>mid-120))}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  /* reveal on scroll */
+  var els=document.querySelectorAll('.sec-head,.sec-lead,.primer > div,.flow,.steps > li,.grant,.sec-main > .news > li,.year,.sec-main > details,.collab > *,.prof > *,.wordmark');
+  els.forEach(function(e){e.classList.add('rv')});
+  if(!('IntersectionObserver' in window)||reduce){els.forEach(function(e){e.classList.add('in')})}
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e,i){io.observe(e)});
+    /* stagger siblings */
+    document.querySelectorAll('.primer,.steps,.collab').forEach(function(g){Array.prototype.forEach.call(g.children,function(c,i){c.style.transitionDelay=(i*.12)+'s'})});
+  }
+  /* current section in the index */
+  if('IntersectionObserver' in window){
+    var links={};pager.querySelectorAll('a').forEach(function(a){links[a.dataset.sec]=a});
+    var so=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){for(var k in links)links[k].classList.toggle('on',k===en.target.id)}})},{rootMargin:'-45% 0px -50% 0px'});
+    Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)so.observe(el)});
+  }
+  /* cursor follower (mouse only) */
+  if(window.matchMedia('(pointer: fine)').matches&&!reduce){
+    var c=document.createElement('div');c.className='cursor';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+    var x=-100,y=-100,cx=x,cy=y;
+    document.addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;c.classList.add('live')});
+    document.addEventListener('mouseleave',function(){c.classList.remove('live')});
+    document.addEventListener('mouseover',function(e){c.classList.toggle('on',!!e.target.closest('a,button,summary'))});
+    (function tick(){cx+=(x-cx)*.22;cy+=(y-cy)*.22;c.style.transform='translate3d('+cx+'px,'+cy+'px,0)';requestAnimationFrame(tick)})();
+  }
 })();
 </script>
 <!-- アクセス計測（GoatCounter：Cookie不使用・無料）。GC にアカウントのコードを設定 -->
