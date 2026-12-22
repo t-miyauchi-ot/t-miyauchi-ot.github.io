@@ -142,9 +142,9 @@ h3{font-family:var(--font-display);font-weight:700;font-size:18px;margin:0 0 8px
 .primer p{margin:0;font-size:14.5px;color:var(--muted)}
 .primer h3{font-size:16px;color:var(--ink);margin-bottom:10px}
 
-.art{margin:0 0 22px;aspect-ratio:16/10;border-radius:2px;background:#04123c url("hero-brain.jpg") var(--px) var(--py)/var(--sz) auto no-repeat;position:relative;overflow:hidden;transition:background-size 1.4s var(--ease)}
-.art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(4,18,60,.45));pointer-events:none}
-.primer > div:hover .art{background-size:calc(var(--sz) * 1.06)}
+.art{margin:0 0 22px;aspect-ratio:16/10;border-radius:2px;background:#04123c;overflow:hidden}
+.art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.primer > div:hover .art img{transform:scale(1.05)}
 
 /* research: numbered rows */
 .flow{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:0 0 20px;font:400 12px var(--font-mono);letter-spacing:.08em;color:var(--muted)}
@@ -353,19 +353,19 @@ footer{border-top:1px solid var(--line);padding-block:48px 32px;font-size:12.5px
     <div class="sec-main">
     <div class="primer">
       <div>
-        <div class="art" style="--sz:261%;--px:3.9%;--py:100%" aria-hidden="true"></div>
+        <figure class="art"><img src="basics-ot.jpg" alt="マグカップを持つ手を支える作業療法士の手" width="1200" height="750" decoding="async"></figure>
         <h3><span class="ja">作業療法（OT）</span><span class="en">Occupational therapy</span></h3>
         <p class="ja">食事・着替え・トイレ・仕事・趣味など、その人にとって大切な「作業」をもう一度できるように支えるリハビリテーションです。作業療法士は国家資格の専門職です。</p>
         <p class="en">Rehabilitation that helps people get back to the activities that matter to them, such as eating, dressing, toileting, work and hobbies. Occupational therapists are licensed health professionals.</p>
       </div>
       <div>
-        <div class="art" style="--sz:348%;--px:90.7%;--py:56.2%" aria-hidden="true"></div>
+        <figure class="art"><img src="basics-brain.jpg" alt="光る神経ネットワークの脳。一部がオレンジ色に光っている" width="1200" height="750" decoding="async"></figure>
         <h3><span class="ja">高次脳機能障害</span><span class="en">Cognitive dysfunction</span></h3>
         <p class="ja">脳の損傷によって、注意・記憶・計画を立てる力・言葉・空間の認識などがうまく働かなくなる状態です。見た目ではわかりにくく、「見えない障害」とも呼ばれます。</p>
         <p class="en">When brain injury affects attention, memory, planning, language or spatial awareness. Because it is hard to notice from the outside, it is often called an "invisible disability."</p>
       </div>
       <div>
-        <div class="art" style="--sz:298%;--px:100%;--py:0%" aria-hidden="true"></div>
+        <figure class="art"><img src="basics-acute.jpg" alt="病室でベッドから起き上がる患者を支えるセラピスト" width="1200" height="750" decoding="async"></figure>
         <h3><span class="ja">急性期リハビリテーション</span><span class="en">Acute-phase rehab</span></h3>
         <p class="ja">発症や手術の直後、病院で治療を受けている時期から始めるリハビリです。早く始めることで、その後の回復や生活に良い影響があると考えられています。</p>
         <p class="en">Rehabilitation that starts in hospital right after onset or surgery. Starting early is thought to support better recovery and daily life later on.</p>
